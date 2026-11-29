@@ -9,6 +9,10 @@ void setup () {
   int B = 500; //처음 지속(대기)시간
   const int C = 50; //한턴 돌때 감소하는 지속(대기) 시간
 
+  if(B < C) {
+    B = C * A;
+  }
+
   for(int i = 0; i < A; i++) {
     digitalWrite(LED, HIGH);
     delay(B);
@@ -16,7 +20,7 @@ void setup () {
     delay(B);
 
     B = B - C;
-    if(B < 49) {
+    if(B < C) {
 
       B = C;
     }
